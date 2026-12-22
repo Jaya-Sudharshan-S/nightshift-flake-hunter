@@ -1,0 +1,36 @@
+{
+  "name": "flaky-test-hunter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "nightshift:start": "tsx orchestrator/cli.ts start",
+    "nightshift:resume": "tsx orchestrator/cli.ts resume",
+    "nightshift:drill": "tsx orchestrator/cli.ts drill",
+    "nightshift:status": "tsx orchestrator/cli.ts status"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.8.3",
+    "@future-agi/omega-memory": "^1.8.3",
+    "@future-agi/omega-sdk": "^1.8.3",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.21",
+    "@vitest/coverage-v8": "^3.1.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}

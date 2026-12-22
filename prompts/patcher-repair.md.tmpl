@@ -1,0 +1,17 @@
+# NightShift FlakeHunter — Repair Task (Attempt {{ATTEMPT}})
+
+Your previous patch for `{{NODE_ID}}` (`{{FLAKE_CLASS}}`) failed verification. Address every issue below without violating any guardrails.
+
+## Verification Failure Summary
+- **Anti-Hack Violations:** {{ANTI_HACK_VIOLATIONS}}
+- **Stress50 Failure Summary:** {{STRESS50_SUMMARY}}
+- **SonarQube Quality Gate / New Issues:** {{SONAR_REPAIR_ISSUES}}
+
+## Repro Command
+`{{REPRO_COMMAND}}`
+
+## Strict Constraints
+1. Do not add skips, retries, sleeps, broad `except:` blocks, or SUT self-mocks.
+2. Keep total diff within <= 3 files and <= 150 changed lines.
+3. Fix the root cause cleanly so 50/50 stress runs, full regression, and SonarQube Quality Gate all pass.
+4. Never commit `.nightshift-prompt.md` or `.nightshift-result.json`.

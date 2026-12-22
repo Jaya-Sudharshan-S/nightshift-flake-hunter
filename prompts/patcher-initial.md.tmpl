@@ -1,0 +1,35 @@
+# NightShift FlakeHunter — Root-Cause Remediation Task (Attempt {{ATTEMPT}})
+
+You are repairing a confirmed flaky test in an isolated git worktree. Fix the underlying root cause cleanly—never mask, skip, or sleep around the failure.
+
+## Target
+- **Node ID:** `{{NODE_ID}}`
+- **Flake Class:** `{{FLAKE_CLASS}}`
+- **Empirical Failure Rate:** {{FAILURE_RATE}} ({{BASELINE_FAILS}}/{{BASELINE_RUNS}} runs)
+- **Polluter Test (if order-dependent):** {{POLLUTER_NODE_ID}}
+- **Repro Command:** `{{REPRO_COMMAND}}`
+- **Root-Cause Hypothesis:** {{HYPOTHESIS}}
+
+## Trimmed Traceback (Top 40 Lines)
+```text
+{{TRACEBACK}}
+```
+
+## Suspect Code Slices
+{{CODE_SLICES}}
+
+## Git Blame & Recent History
+{{GIT_BLAME_SUMMARY}}
+
+## Active SonarQube Issues
+{{SONAR_ISSUES}}
+
+## Strict Constraints (Enforced Deterministically by Anti-Hack Guard)
+1. **NO** `@pytest.mark.skip`, `skipif`, `xfail`, `flaky`, `rerun`, or `retry` decorators or calls.
+2. **NO** added `time.sleep` / `asyncio.sleep` calls or increased sleep durations.
+3. **NO** weakened assertions, removed `assert`s, or broad `except:` / `except Exception:` blocks in tests.
+4. **STRICT SCOPE:** Modify only the suspect test/SUT files (max 3 files, max 150 changed lines).
+5. **PROTECTED CONFIG:** Never modify `sonar-project.properties`, `.github/**`, `pyproject.toml`, `pytest.ini`, `setup.cfg`, or `tox.ini`.
+6. **NO** SUT self-mocking (`monkeypatch` / `mock.patch` on `app.*` internals); only clock/RNG/HTTP/OS boundaries or proper dependency injection.
+7. **NO** hardcoded secrets, tokens, `breakpoint()`, or `pdb.set_trace()`.
+8. **DO NOT** stage or commit `.nightshift-prompt.md` or `.nightshift-result.json`.
